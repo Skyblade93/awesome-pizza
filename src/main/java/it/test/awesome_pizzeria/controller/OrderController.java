@@ -122,11 +122,59 @@ public class OrderController {
             responseCode = "200",
             description = "Order queue successfully retrieved"
     )
-    @GetMapping("/queue")
+    @GetMapping("/queue/received")
     public ResponseEntity<List<OrderResponse>> getOrderQueue() {
 
         return ResponseEntity.ok(
                 orderService.getOrderQueue()
+        );
+    }
+
+    // ============================================================
+    // GET IN_PREPARATION QUEUE
+    // ============================================================
+
+    @Operation(
+            summary = "Get in-preparation queue",
+            description = """
+                    Returns all orders currently in preparation.
+                    Only orders with status IN_PREPARATION are returned,
+                    ordered from the oldest to the newest.
+                    """
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Order queue successfully retrieved"
+    )
+    @GetMapping("/queue/in-preparation")
+    public ResponseEntity<List<OrderResponse>> getInPreparationQueue() {
+
+        return ResponseEntity.ok(
+                orderService.getInPreparationQueue()
+        );
+    }
+
+    // ============================================================
+    // GET READY QUEUE
+    // ============================================================
+
+    @Operation(
+            summary = "Get ready queue",
+            description = """
+                    Returns all orders currently ready.
+                    Only orders with status READY are returned,
+                    ordered from the oldest to the newest.
+                    """
+    )
+    @ApiResponse(
+            responseCode = "200",
+            description = "Order queue successfully retrieved"
+    )
+    @GetMapping("/queue/ready")
+    public ResponseEntity<List<OrderResponse>> getReadyQueue() {
+
+        return ResponseEntity.ok(
+                orderService.getReadyQueue()
         );
     }
 

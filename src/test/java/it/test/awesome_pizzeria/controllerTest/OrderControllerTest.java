@@ -125,7 +125,7 @@ class OrderControllerTest {
                 .thenReturn(List.of(response1, response2));
 
         mockMvc.perform(
-                        get("/api/v1/orders/queue")
+                        get("/api/v1/orders/queue/received")
                 )
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()")
@@ -152,7 +152,7 @@ class OrderControllerTest {
                 .thenReturn(List.of());
 
         mockMvc.perform(
-                        get("/api/v1/orders/queue")
+                        get("/api/v1/orders/queue/received")
                 )
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()")
@@ -161,7 +161,119 @@ class OrderControllerTest {
         verify(orderService)
                 .getOrderQueue();
     }
+    // ============================================================
+    // GET IN_PREPARATION QUEUE
+    // ============================================================
 
+    @Test
+    void getInPreparationQueue_shouldReturn200_whenOrdersExist()
+            throws Exception {
+
+        OrderResponse response1 = new OrderResponse();
+        response1.setOrderCode("ORD-001");
+        response1.setOrderStatus(OrderStatus.IN_PREPARATION);
+
+        OrderResponse response2 = new OrderResponse();
+        response2.setOrderCode("ORD-002");
+        response2.setOrderStatus(OrderStatus.IN_PREPARATION);
+
+        when(orderService.getInPreparationQueue())
+                .thenReturn(List.of(response1, response2));
+
+        mockMvc.perform(
+                        get("/api/v1/orders/queue/in-preparation")
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()")
+                        .value(2))
+                .andExpect(jsonPath("$[0].orderCode")
+                        .value("ORD-001"))
+                .andExpect(jsonPath("$[0].orderStatus")
+                        .value("IN_PREPARATION"))
+                .andExpect(jsonPath("$[1].orderCode")
+                        .value("ORD-002"))
+                .andExpect(jsonPath("$[1].orderStatus")
+                        .value("IN_PREPARATION"));
+
+        verify(orderService)
+                .getInPreparationQueue();
+    }
+
+
+    @Test
+    void getInPreparationQueue_shouldReturn200_whenQueueIsEmpty()
+            throws Exception {
+
+        when(orderService.getInPreparationQueue())
+                .thenReturn(List.of());
+
+        mockMvc.perform(
+                        get("/api/v1/orders/queue/in-preparation")
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()")
+                        .value(0));
+
+        verify(orderService)
+                .getInPreparationQueue();
+    }
+
+    // ============================================================
+    // GET READY QUEUE
+    // ============================================================
+
+    @Test
+    void getReadyQueue_shouldReturn200_whenOrdersExist()
+            throws Exception {
+
+        OrderResponse response1 = new OrderResponse();
+        response1.setOrderCode("ORD-001");
+        response1.setOrderStatus(OrderStatus.READY);
+
+        OrderResponse response2 = new OrderResponse();
+        response2.setOrderCode("ORD-002");
+        response2.setOrderStatus(OrderStatus.READY);
+
+        when(orderService.getReadyQueue())
+                .thenReturn(List.of(response1, response2));
+
+        mockMvc.perform(
+                        get("/api/v1/orders/queue/ready")
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()")
+                        .value(2))
+                .andExpect(jsonPath("$[0].orderCode")
+                        .value("ORD-001"))
+                .andExpect(jsonPath("$[0].orderStatus")
+                        .value("READY"))
+                .andExpect(jsonPath("$[1].orderCode")
+                        .value("ORD-002"))
+                .andExpect(jsonPath("$[1].orderStatus")
+                        .value("READY"));
+
+        verify(orderService)
+                .getReadyQueue();
+    }
+
+
+    @Test
+    void getReadyQueue_shouldReturn200_whenQueueIsEmpty()
+            throws Exception {
+
+        when(orderService.getOrderQueue())
+                .thenReturn(List.of());
+
+        mockMvc.perform(
+                        get("/api/v1/orders/queue/ready")
+                )
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()")
+                        .value(0));
+
+        verify(orderService)
+                .getReadyQueue();
+    }
 
     // ============================================================
     // TAKE NEXT ORDER

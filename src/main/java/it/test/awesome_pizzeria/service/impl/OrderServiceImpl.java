@@ -116,4 +116,28 @@ public class OrderServiceImpl implements OrderService {
 
         return orderMapper.toResponse(order);
     }
+
+    @Override
+    public List<OrderResponse> getInPreparationQueue() {
+        List<Order> orders =
+                orderRepository.findByOrderStatusOrderByCreatedAtAsc(
+                        OrderStatus.IN_PREPARATION
+                );
+
+        return orders.stream()
+                .map(orderMapper::toResponse)
+                .toList();
+    }
+
+    @Override
+    public List<OrderResponse> getReadyQueue() {
+        List<Order> orders =
+                orderRepository.findByOrderStatusOrderByCreatedAtAsc(
+                        OrderStatus.READY
+                );
+
+        return orders.stream()
+                .map(orderMapper::toResponse)
+                .toList();
+    }
 }

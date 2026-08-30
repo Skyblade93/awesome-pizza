@@ -19,4 +19,8 @@ public interface OrderService {
     OrderResponse markOrderReady(String orderCode);
 
     OrderResponse completeOrder(String orderCode);
+
+    List<OrderResponse> getInPreparationQueue();
+
+    List<OrderResponse> getReadyQueue();
 }

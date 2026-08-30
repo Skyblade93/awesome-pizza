@@ -330,7 +330,7 @@ class OrderServiceImplTest {
 
 
     // ============================================================
-    // GET QUEUE
+    // GET QUEUE RECEIVED ORDERS
     // ============================================================
 
     @Test
@@ -386,6 +386,136 @@ class OrderServiceImplTest {
 
         List<OrderResponse> result =
                 orderService.getOrderQueue();
+
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+
+        verify(orderMapper, never())
+                .toResponse(any());
+    }
+
+    // ============================================================
+    // GET QUEUE IN PREPARATION ORDERS
+    // ============================================================
+
+    @Test
+    void getInPreparationQueue_shouldReturnInPreparationOrders() {
+
+        Order order1 = new Order();
+        order1.setOrderCode("ORD-001");
+        order1.setOrderStatus(OrderStatus.IN_PREPARATION);
+
+        Order order2 = new Order();
+        order2.setOrderCode("ORD-002");
+        order2.setOrderStatus(OrderStatus.IN_PREPARATION);
+
+        when(orderRepository.findByOrderStatusOrderByCreatedAtAsc(
+                OrderStatus.IN_PREPARATION
+        )).thenReturn(List.of(order1, order2));
+
+        OrderResponse response1 = new OrderResponse();
+        response1.setOrderCode("ORD-001");
+
+        OrderResponse response2 = new OrderResponse();
+        response2.setOrderCode("ORD-002");
+
+        when(orderMapper.toResponse(order1))
+                .thenReturn(response1);
+
+        when(orderMapper.toResponse(order2))
+                .thenReturn(response2);
+
+        List<OrderResponse> result =
+                orderService.getInPreparationQueue();
+
+        assertEquals(2, result.size());
+
+        assertEquals(
+                "ORD-001",
+                result.get(0).getOrderCode()
+        );
+
+        assertEquals(
+                "ORD-002",
+                result.get(1).getOrderCode()
+        );
+    }
+
+
+    @Test
+    void getInPreparationQueue_shouldReturnEmptyList_whenQueueIsEmpty() {
+
+        when(orderRepository.findByOrderStatusOrderByCreatedAtAsc(
+                OrderStatus.IN_PREPARATION
+        )).thenReturn(List.of());
+
+        List<OrderResponse> result =
+                orderService.getInPreparationQueue();
+
+        assertNotNull(result);
+        assertTrue(result.isEmpty());
+
+        verify(orderMapper, never())
+                .toResponse(any());
+    }
+
+    // ============================================================
+    // GET QUEUE READY ORDERS
+    // ============================================================
+
+    @Test
+    void getReadyQueue_shouldReturnReadyOrders() {
+
+        Order order1 = new Order();
+        order1.setOrderCode("ORD-001");
+        order1.setOrderStatus(OrderStatus.READY);
+
+        Order order2 = new Order();
+        order2.setOrderCode("ORD-002");
+        order2.setOrderStatus(OrderStatus.READY);
+
+        when(orderRepository.findByOrderStatusOrderByCreatedAtAsc(
+                OrderStatus.READY
+        )).thenReturn(List.of(order1, order2));
+
+        OrderResponse response1 = new OrderResponse();
+        response1.setOrderCode("ORD-001");
+
+        OrderResponse response2 = new OrderResponse();
+        response2.setOrderCode("ORD-002");
+
+        when(orderMapper.toResponse(order1))
+                .thenReturn(response1);
+
+        when(orderMapper.toResponse(order2))
+                .thenReturn(response2);
+
+        List<OrderResponse> result =
+                orderService.getReadyQueue();
+
+        assertEquals(2, result.size());
+
+        assertEquals(
+                "ORD-001",
+                result.get(0).getOrderCode()
+        );
+
+        assertEquals(
+                "ORD-002",
+                result.get(1).getOrderCode()
+        );
+    }
+
+
+    @Test
+    void getReadyQueue_shouldReturnEmptyList_whenQueueIsEmpty() {
+
+        when(orderRepository.findByOrderStatusOrderByCreatedAtAsc(
+                OrderStatus.READY
+        )).thenReturn(List.of());
+
+        List<OrderResponse> result =
+                orderService.getReadyQueue();
 
         assertNotNull(result);
         assertTrue(result.isEmpty());
